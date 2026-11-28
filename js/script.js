@@ -123,14 +123,54 @@ var swiper = new Swiper(".swiper", {
   debugger: true,
 });
 
-const btnDaftar = document.querySelector("#btn-daftar");
+const btnDaftar = document.querySelectorAll(".btn-daftar");
 
-btnDaftar.addEventListener("click", () => {
-  const pesan = "Halo, saya ingin menanyakan soal bimbel.";
+btnDaftar.forEach((button) => {
+  button.addEventListener("click", () => {
+    const pesan =
+      "Assalamu'alaikum.\n" +
+      "Saya berniat untuk mendaftar di Bimbel Rumah Belajar Khadijah.\n" +
+      "Boleh minta informasi lebih lanjut?";
+    const nomorWhatsApp = "6281287635841";
+
+    const url = `https://wa.me/${nomorWhatsApp}?text=${encodeURIComponent(pesan)}`;
+
+    window.open(url, "_blank");
+  });
+});
+
+const formKontak = document.querySelector(".form-kontak form");
+
+formKontak.addEventListener("submit", function (event) {
+  event.preventDefault();
+
+  const nama = document.querySelector("#nama").value;
+  const email = document.querySelector("#email").value;
+  const pesan = document.querySelector("#pesan").value;
 
   const nomorWhatsApp = "6281287635841";
 
-  const url = `https://wa.me/${nomorWhatsApp}?text=${encodeURIComponent(pesan)}`;
+  const isiPesan = `Assalamu'alaikum.
+
+Nama: ${nama}
+Email: ${email}
+
+Pesan:
+${pesan}`;
+
+  const url = `https://wa.me/${nomorWhatsApp}?text=${encodeURIComponent(isiPesan)}`;
 
   window.open(url, "_blank");
+
+  formKontak.reset();
 });
+
+// formKontak.addEventListener("submit", function (event) {
+//   event.preventDefault();
+
+//   console.log("Form berhasil disubmit!");
+
+//   formKontak.reset();
+
+//   console.log("Form sudah dikosongkan!");
+// });
